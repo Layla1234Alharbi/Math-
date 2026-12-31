@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قمم التحصيلي | تحدي المتجهات</title>
+<meta name="claude:search" content="منصة تدريب عربية على فصل المتجهات، رياضيات 3-2. خمس محطات بمفتاح حل وأسئلة تحصيلية وتغذية راجعة، ومختبر متجهات تفاعلي، ولوحة صدارة قمم التميز.">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--fg:#08264D;--card:#f2f3fb;--t:#007d84;--v:#7c5cc4;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#071a33;--fg:#eef4fb;--card:#112a4d;--t:#4fd0d6;--v:#b9a0f0;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#071a33;--fg:#eef4fb;--card:#112a4d;--t:#4fd0d6;--v:#b9a0f0;color-scheme:dark}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.8 Tajawal,sans-serif}main{max-width:660px;margin:auto;padding:16px}
+h1{margin:0;font-size:1.7rem;border-bottom:5px solid var(--t)}
+button,input{font:inherit;color:var(--fg);background:var(--card);border:2px solid transparent;border-radius:10px;padding:7px 13px}button{cursor:pointer}button:focus-visible,.on{border-color:var(--t)}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:12px 0}.w{display:block;width:100%;text-align:start;margin:8px 0}
+.box{background:var(--card);border-radius:12px;padding:10px 14px;margin:12px 0}.row{display:flex;justify-content:space-between;gap:8px}
+svg{width:100%;max-width:360px;display:block;margin:auto;direction:ltr}input[type=range]{width:100%;padding:0;accent-color:var(--t)}
+footer{text-align:center;border-top:2px solid var(--v);margin-top:28px;font-size:.9rem}
+</style></head><body><main>
+<h1>قمم التحصيلي: تحدي المتجهات</h1><p>لكل متجه اتجاه… ولتميزك وجهة نحو القمة.</p><p id="st">جارٍ الاتصال…</p>
+<nav><button data-t="home">رحلتي</button><button data-t="lab">المختبر</button><button data-t="top">قمم التميز</button><button data-t="adm" id="adm" hidden>المعلمة</button></nav>
+<section id="view" aria-live="polite"></section>
+<footer>برنامج قمم التحصيلي، ثانوية صفية بنت حيي<br>إعداد وإشراف: أ. ليلى عبدالله الحربي<br>مديرة المدرسة: أ. مها عبدالدائم</footer></main>
+<script>
+const S=[
+["المتجهات في المستوى","المتجه له مقدار واتجاه. المتعامدان: المحصلة = √(أ²+ب²). الخطأ الشائع: جمع المقدارين مباشرة."],
+["المستوى الإحداثي","{AB = النهاية − البداية}، {v = ⟨r cos θ , r sin θ⟩}، ومتجه الوحدة {v ÷ |v|}."],
+["الضرب الداخلي","{u·v = x₁x₂ + y₁y₂}، والتعامد يعني أن الناتج صفر. إشارته السالبة تعني زاوية منفرجة."],
+["الفضاء الثلاثي","{|v| = √(x²+y²+z²)}. المتوازيان: أحدهما مضاعف للآخر."],
+["الضرب الاتجاهي","{u×v} متجه عمودي على المتجهين، ومقداره مساحة متوازي الأضلاع. تبديل الترتيب يعكس الإشارة."]];
+const Q=`0|أي مما يلي كمية متجهة؟|القوة|درجة الحرارة|لها مقدار فقط.|الكتلة|لها مقدار فقط.|المسافة|المسافة بلا اتجاه، بخلاف الإزاحة.|ابحثي عن الاتجاه.
+0|متجه ينحرف {40°} عن الشمال نحو الغرب. ما اتجاهه الربعي؟|N 40° W|N 40° E|الانحراف نحو الغرب لا الشرق.|N 50° W|استخدمتِ الزاوية المتممة.|W 40° N|يبدأ الاتجاه الربعي بـ N أو S.|ابدئي من الشمال.
+0|قوتان متعامدتان {6 N} و {8 N}. ما مقدار المحصلة؟|10 N|14 N|جمعتِ المقدارين مع أنهما ليسا في اتجاه واحد.|2 N|الطرح للمتعاكستين.|100 N|نسيتِ الجذر.|فيثاغورس.
+1|إذا كانت {A(3,5)} و {B(−1,2)} فما {AB}؟|⟨−4, −3⟩|⟨4, 3⟩|هذا المتجه BA.|⟨2, 7⟩|جمعتِ الإحداثيات.|⟨−3, −4⟩|بدّلتِ المركبتين.|النهاية ناقص البداية.
+1|مقذوف سرعته {60 m/s} بزاوية {30°} مع الأرض. ما مركبته الأفقية؟|30√3 m/s|30 m/s|هذه المركبة الرأسية.|60√3 m/s|cos 30° = √3/2 وليس √3.|60 m/s|هذه السرعة الكلية.|استخدمي cos.
+1|ما متجه الوحدة باتجاه {⟨6, −8⟩}؟|⟨3/5, −4/5⟩|⟨−3/5, 4/5⟩|هذا بعكس الاتجاه.|⟨1, −1⟩|اقتصرتِ على الإشارات.|⟨4/5, −3/5⟩|بدّلتِ المركبتين.|اقسمي على الطول.
+2|ما قيمة {⟨2, −3⟩·⟨4, 1⟩}؟|5|11|أهملتِ إشارة الحد السالب.|⟨8, −3⟩|الناتج عدد وليس متجهًا.|−5|راجعي ترتيب الطرح: 8 − 3.|اضربي المتناظرات ثم اجمعي.
+2|ما قيمة k ليتعامد {⟨k, 4⟩} و {⟨2, −3⟩}؟|6|−6|راجعي الإشارة.|−8/3|هذا شرط التوازي.|12|نسيتِ القسمة على 2.|الضرب الداخلي صفر.
+2|ما الزاوية بين {⟨1, 0⟩} و {⟨−1, 1⟩}؟|135°|45°|أهملتِ الإشارة السالبة.|90°|الضرب الداخلي ليس صفرًا.|180°|المتجهان ليسا متعاكسين.|cos θ = −1/√2
+3|ما طول {⟨2, −3, 6⟩}؟|7|5|جمعتِ المركبات بإشاراتها.|49|نسيتِ الجذر.|11|جمعتِ القيم المطلقة.|ربّعي ثم اجمعي ثم الجذر.
+3|إذا {u=⟨1,−2,3⟩} و {v=⟨4,0,−1⟩} فما {2u−v}؟|⟨−2, −4, 7⟩|⟨−2, −4, 5⟩|طرح السالب يصبح جمعًا.|⟨6, −4, 5⟩|جمعتِ بدل الطرح.|⟨−3, −2, 4⟩|لم تضربي u في 2.|ضاعفي u أولًا.
+3|أي متجه يوازي {⟨1, −2, 3⟩}؟|⟨−3, 6, −9⟩|⟨2, 4, 6⟩|إشارة المركبة الثانية لا تناسب المضاعف.|⟨3, 0, −1⟩|هذا متعامد معه.|⟨2, −1, 4⟩|النسب بين المركبات غير ثابتة.|ابحثي عن مضاعف ثابت.
+4|ما ناتج {i × j}؟|k|−k|هذا ناتج j × i.|0|الصفر هو الضرب الداخلي i·j.|1|الناتج متجه.|قاعدة اليد اليمنى.
+4|ما ناتج {⟨2,1,0⟩×⟨1,3,0⟩}؟|⟨0, 0, 5⟩|⟨0, 0, −5⟩|عكستِ الترتيب.|⟨2, 3, 0⟩|ضربتِ المركبات المتناظرة.|⟨0, 0, 7⟩|في المحدد طرح: 6 − 1.|المركبة الثالثة x₁y₂ − y₁x₂.
+4|مساحة متوازي الأضلاع الذي ضلعاه {⟨3,0,0⟩} و {⟨1,4,0⟩}؟|12|3|هذا الضرب الداخلي.|6|هذه مساحة المثلث.|24|ضاعفتِ المساحة.|طول الضرب الاتجاهي.`.split("\n").map(l=>l.split("|"));
+const $=s=>document.querySelector(s),V=$("#view"),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";"),m=s=>s.replace(/\{(.*?)\}/g,'<bdi dir="ltr">$1</bdi>'),ltr=s=>`<bdi dir="auto">${s}</bdi>`;
+const wk=()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return d.toDateString()};
+let db,uid,me,rows=[],tab="home",week=false,cls="",tries,hint,busy;
+function home(){if(!me)return join();V.innerHTML=`<div class="box">النقاط ${+me.total}، الإنجاز ${Math.round(me.done.length/15*100)}٪، المهارات المتقنة ${mast(me)} من 5</div>`+S.map((s,k)=>`<button class="w" data-s="${k}">المحطة ${k+1}: ${s[0]} (${Q.filter((q,j)=>+q[0]==k&&me.done.includes(j)).length}/3)${me.ok.filter(j=>+Q[j][0]==k).length==3?" 🏅":""}</button>`).join("");V.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>station(+b.dataset.s))}
+const mast=r=>S.filter((_,k)=>(r.ok||[]).filter(j=>Q[j]&&+Q[j][0]==k).length==3).length;
+function join(){V.innerHTML=`<p>اسمكِ الحقيقي للمعلمة فقط.</p><input id="a" placeholder="اسم مستعار" maxlength="20"> <input id="r" placeholder="الاسم الحقيقي" maxlength="60"> <input id="c" placeholder="الفصل، مثل 3/1" maxlength="6"> <button id="go">ابدئي رحلة الإتقان</button><p id="e"></p>`;
+$("#go").onclick=async()=>{const [a,r,c]=["a","r","c"].map(x=>$("#"+x).value.trim());if(!a||!r||!c){$("#e").textContent="أكملي الحقول.";return}const n={alias:a,cls:c,total:0,week:0,wk:wk(),done:[],ok:[],streak:0};try{if(db){await db.doc("names/"+uid).set({name:r});await db.doc("board/"+uid).set(n)}me=n;home()}catch(e){$("#e").textContent="تعذّر الحفظ. تأكدي من صلاحية المشاركة والاتصال."}}}
+function station(k){const j=Q.findIndex((q,j)=>+q[0]==k&&!me.done.includes(j));const head=`<h2>${S[k][0]}</h2><div class="box"><b>مفتاح الحل:</b> ${m(S[k][1])}</div>`;
+if(j<0){const n=me.ok.filter(x=>+Q[x][0]==k).length;V.innerHTML=head+`<p>نتيجتكِ ${n} من 3 (${Math.round(n/3*100)}٪). ${n==3?"أتقنتِ المهارة.":"راجعي مفتاح الحل وجرّبي المختبر."}</p>`;return}
+const q=Q[j];tries=0;hint=false;const opts=[[q[2],""],[q[3],q[4]],[q[5],q[6]],[q[7],q[8]]].map((o,i)=>[Math.random(),o,i]).sort();
+V.innerHTML=head+`<p><b>${m(q[1])}</b></p>`+opts.map(o=>`<button class="w o" data-i="${o[2]}">${ltr(o[1][0])}</button>`).join("")+`<button id="h">تلميح</button><div id="fb" class="box"></div>`;
+$("#h").onclick=()=>{hint=true;$("#fb").innerHTML=ltr(q[9])};
+V.querySelectorAll(".o").forEach(b=>b.onclick=async()=>{if(busy)return;const i=+b.dataset.i,ok=!i,why=i?q[2+i*2]:"";b.disabled=true;tries++;
+if(!ok&&tries<2){$("#fb").innerHTML=`${ltr(why)}<br>تلميح: ${ltr(q[9])}<br>حاولي مرة أخرى.`;return}
+busy=true;const n={...me,done:[...me.done,j],ok:[...me.ok]};let p=0;
+if(ok){p=hint?3:tries==1?10:5;n.ok.push(j);if(++n.streak==5){p+=10;n.streak=0}}else n.streak=0;
+if(Q.every((x,y)=>+x[0]!=k||n.done.includes(y))){p+=20;if(mast(n)>mast(me))p+=15}
+if(n.wk!==wk()){n.week=0;n.wk=wk()}n.total+=p;n.week+=p;
+try{if(db)await db.doc("board/"+uid).set(n);me=n}catch(e){busy=false;b.disabled=false;tries--;$("#fb").textContent="تعذّر الحفظ، حاولي ثانية.";return}
+busy=false;V.querySelectorAll(".o,#h").forEach(x=>x.disabled=true);
+$("#fb").innerHTML=`<b>${ok?["رائع!","إجابة دقيقة!","أحسنتِ!"][j%3]:ltr(why)}</b> (+${p})<br>الإجابة: ${ltr(q[2])}<br>الفكرة: ${m(S[k][1])}<br><button id="nx">التالي</button>`;$("#nx").onclick=()=>station(k)})}
+function lab(){V.innerHTML=`<h2>المختبر الرياضي</h2>${[["a","طول u",5,0,8],["b","زاوية u",30,0,360],["c","طول v",4,0,8],["d","زاوية v",120,0,360]].map(x=>`<label>${x[1]}<input type="range" dir="ltr" id="${x[0]}" value="${x[2]}" min="${x[3]}" max="${x[4]}"></label>`).join("")}<div id="g"></div><div class="box" id="o"></div><button id="rs">إعادة ضبط</button><p>استكشفي: متى يصبح الضرب الداخلي صفرًا؟ ومتى تكون المساحة أكبر ما يمكن؟</p>`;
+const f=()=>{const [a,b,c,d]=["a","b","c","d"].map(x=>+$("#"+x).value),r=Math.PI/180,u=[a*Math.cos(b*r),a*Math.sin(b*r)],v=[c*Math.cos(d*r),c*Math.sin(d*r)],P=p=>(180+p[0]*11)+","+(180-p[1]*11),s=[u[0]+v[0],u[1]+v[1]];
+const line=(p,col)=>`<path d="M180,180L${P(p)}" stroke="${col}" stroke-width="4"/><circle cx="${180+p[0]*11}" cy="${180-p[1]*11}" r="6" fill="${col}"/>`;
+$("#g").innerHTML=`<svg viewBox="0 0 360 360" role="img" aria-label="u و v ومحصلتهما"><path d="M0 180H360M180 0V360" stroke="currentColor" opacity=".4"/><polygon points="180,180 ${P(u)} ${P(s)} ${P(v)}" fill="var(--v)" opacity=".2"/>${line(u,"var(--t)")}${line(v,"var(--v)")}${line(s,"currentColor")}</svg>`;
+const t=x=>x.toFixed(1);$("#o").innerHTML=`u (تركوازي) = ${m(`{⟨${t(u[0])}, ${t(u[1])}⟩}`)}<br>v (بنفسجي) = ${m(`{⟨${t(v[0])}, ${t(v[1])}⟩}`)}<br>طول المحصلة: ${t(Math.hypot(...s))}<br>الضرب الداخلي: ${m(`{${t(u[0]*v[0]+u[1]*v[1])}}`)}<br>مساحة متوازي الأضلاع: ${t(Math.abs(u[0]*v[1]-u[1]*v[0]))}`};
+V.querySelectorAll("input").forEach(x=>x.oninput=f);$("#rs").onclick=lab;f()}
+function top_(){const val=r=>week?(r.wk===wk()?+r.week:0):+r.total,all=rows.filter(r=>!cls||r.cls===cls).sort((a,b)=>val(b)-val(a)||mast(b)-mast(a)),at=all.findIndex(r=>r.id===uid);
+const li=(r,k)=>`<div class="box row"><span>${["🥇","🥈","🥉"][k]||k+1} ${esc(r.alias)} (${esc(r.cls)})<br><small>مهارات ${mast(r)}، إنجاز ${Math.round((r.done||[]).length/15*100)}٪</small></span><b>${val(r)||0}</b></div>`;
+V.innerHTML=`<button id="w">${week?"أسبوعية (اعرضي التراكمية)":"تراكمية (اعرضي الأسبوعية)"}</button> <input id="f" placeholder="تصفية بالفصل" value="${esc(cls)}">`+(all.slice(0,10).map(li).join("")||"<p>لا توجد نتائج بعد.</p>")+(at>9?"<p>ترتيبكِ</p>"+li(all[at],at):"");$("#w").onclick=()=>{week=!week;top_()};$("#f").onchange=e=>{cls=e.target.value.trim();top_()}}
+async function adm(){try{const s=await db.collection("names").get(),n={};s.docs.forEach(d=>n[d.id]=d.data().name);V.innerHTML="<h2>نتائج الطالبات</h2>"+[...rows].sort((a,b)=>b.total-a.total).map(r=>`<div class="box row"><span>${esc(n[r.id])}، ${esc(r.cls)}<br><small>إجابات صحيحة ${(r.ok||[]).length} من ${(r.done||[]).length}</small></span><b>${+r.total||0}</b></div>`).join("")}catch(e){V.textContent="تعذّر تحميل النتائج."}}
+function draw(){document.querySelectorAll("[data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t==tab));({home,lab,top:top_,adm})[tab]()}
+document.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;draw()});
+(async()=>{try{const c=window.claude,u=c&&await c.use("user");db=c&&await c.use("db");uid=u&&await u.id();
+if(db&&uid){const s=await db.doc("board/"+uid).get();if(s.exists)me={...s.data()};$("#adm").hidden=!await u.canEdit();db.collection("board").onSnapshot(q=>{rows=q.docs.map(d=>({...d.data(),id:d.id}));if(tab=="top")top_()},()=>{$("#st").textContent="تعذّر تحديث الصدارة."});$("#st").textContent=""}else{db=null;$("#st").textContent="وضع التجربة: لا تُحفظ النتائج."}draw()}catch(e){$("#st").textContent="تعذّر تحميل بياناتكِ. أعيدي فتح الصفحة."}})();
+</script></body></html>
